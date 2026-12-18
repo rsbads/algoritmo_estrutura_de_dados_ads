@@ -82,8 +82,8 @@ BinaryTree::Node * AVLTree::rotateRight(Node * node) {
     X->left = LR;
     L->right = X;
 
-    updateH(X); // Primeiro X (que desceu)
-    updateH(L); // Depois L (nova raiz)
+    updateH(X);
+    updateH(L);
 
     node = L;
     return node;

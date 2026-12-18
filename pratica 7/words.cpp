@@ -62,7 +62,7 @@ int main() {
 
     auto counts = count_words(text);
 
-    for (const auto &par : counts) {
+    for (auto par : counts) {
         cout << par.first << ": " << par.second << endl;
     }
     

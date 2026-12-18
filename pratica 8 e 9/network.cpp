@@ -6,22 +6,22 @@
 
 vector<int> overloaded(Graph capacity, Graph traffic) {
     int n = capacity.size();
-    vector<int> trafego_entrada(n, 0);
-    vector<int> capacidade_saida(n, 0);
+    vector<int> entrada(n, 0);
+    vector<int> saida(n, 0);
 
-    for (int u = 0; u < n; u++) {
-        for (int v : traffic.neighbors(u)) {
-            trafego_entrada[v] += traffic.weight(u, v);
+    for (int i = 0; i < n; i++) {
+        for (int vizinho : traffic.neighbors(i)) {
+            entrada[vizinho] += traffic.weight(i, vizinho);
         }
 
-        for (int v : capacity.neighbors(u)) {
-            capacidade_saida[u] += capacity.weight(u, v);
+        for (int vizinho : capacity.neighbors(i)) {
+            saida[i] += capacity.weight(i, vizinho);
         }
     }
 
     vector<int> res;
     for (int i = 0; i < n; i++) {
-        if (trafego_entrada[i] > capacidade_saida[i]) {
+        if (entrada[i] > saida[i]) {
             res.push_back(i);
         }
     }

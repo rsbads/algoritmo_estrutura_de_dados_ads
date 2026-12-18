@@ -5,8 +5,8 @@
 
 // Criação da aresta src --> dst
 void Graph::edge(int src, int dst, int w) {
-	if (src < 0 || src >= adj.size()) throw std::runtime_error("Src invalido");
-	if (dst < 0 || dst >= adj.size()) throw std::runtime_error("Dst invalido");
+	if (src < 0) throw std::runtime_error("Src invalido");
+	if (dst < 0) throw std::runtime_error("Dst invalido");
     if (w   < 0) throw std::runtime_error("Distancia/peso invalido");
 
     adj[src].push_back({dst, w});
@@ -22,20 +22,20 @@ int Graph::degree(int src) const {
 list<int> Graph::neighbors(int src) const {
     if (src < 0 || src >= adj.size()) throw std::runtime_error("Src invalido");
 
-    list<int> res;
-    for (const auto &aresta : adj[src]) {
-        res.push_back(aresta.first);
+    list<int> lista;
+    for (auto par : adj[src]) {
+        lista.push_back(par.first);
     }
-    return res;
+    return lista;
 }
 
 int Graph::weight(int src, int dst) const {
     if (src < 0 || src >= adj.size()) throw std::runtime_error("Src invalido");
     if (dst < 0 || dst >= adj.size()) throw std::runtime_error("Dst invalido");
 
-    for (const auto &aresta : adj[src]) {
-        if (aresta.first == dst) {
-            return aresta.second;
+    for (auto par : adj[src]) {
+        if (par.first == dst) {
+            return par.second;
         }
     }
     return -1;
@@ -57,33 +57,29 @@ void Graph::print() const {
 
 bool Graph::isConnected() const {
     int n = adj.size();
-    if (n == 0) {
-        return true;
-    }
-
     vector<int> grupo(n);
+
     for (int i = 0; i < n; i++) {
         grupo[i] = i;
     }
 
-    for (int u = 0; u < n; u++) {
-        for (const auto &aresta : adj[u]) {
-            int v = aresta.first;
-            int grupo_origem = grupo[u];
-            int grupo_destino = grupo[v];
+    for (int i = 0; i < n; i++) {
+        for (auto par : adj[i]) {
+            int destino = par.first;
+            int grupo_origem = grupo[i];
+            int grupo_destino = grupo[destino];
 
-            if (grupo_origem != grupo_destino) {
-                for (int k = 0; k < n; k++) {
-                    if (grupo[k] == grupo_destino) {
-                        grupo[k] = grupo_origem;
-                    }
+            for (int j = 0; j < n; j++) {
+                if (grupo[j] == grupo_destino) {
+                    grupo[j] = grupo_origem;
                 }
             }
         }
     }
 
+    int primeiro = grupo[0];
     for (int i = 1; i < n; i++) {
-        if (grupo[i] != grupo[0]) {
+        if (grupo[i] != primeiro) {
             return false;
         }
     }
@@ -111,8 +107,8 @@ void Graph::DFS(int src, vector<bool> &visited, list<int> &result) {
     visited[src] = true;
     result.push_back(src);
 
-    for (const auto &aresta : adj[src]) {
-        int vizinho = aresta.first;
+    for (auto par : adj[src]) {
+        int vizinho = par.first;
         if (!visited[vizinho]) {
             DFS(vizinho, visited, result);
         }
@@ -143,8 +139,8 @@ void Graph::BFS(int src, vector<bool> &visited, list<int> &result) {
         fila.pop();
         result.push_back(atual);
 
-        for (const auto &aresta : adj[atual]) {
-            int vizinho = aresta.first;
+        for (auto par : adj[atual]) {
+            int vizinho = par.first;
             if (!visited[vizinho]) {
                 visited[vizinho] = true;
                 fila.push(vizinho);
@@ -176,8 +172,8 @@ bool Graph::has_cycle(int src, vector<bool> &visited) const {
 
     visited[src] = true;
 
-    for (const auto &aresta : adj[src]) {
-        int vizinho = aresta.first;
+    for (auto par : adj[src]) {
+        int vizinho = par.first;
         if (has_cycle(vizinho, visited)) {
             return true;
         }
@@ -194,10 +190,6 @@ bool Graph::reacheable(int src, int dst) const {
     if (dst < 0 || dst >= adj.size())
         throw std::runtime_error("Dst invalido");
 
-    if (src == dst) {
-        return true;
-    }
-
     vector<bool> visited(adj.size(), false);
     queue<int> fila;
 
@@ -212,8 +204,8 @@ bool Graph::reacheable(int src, int dst) const {
             return true;
         }
 
-        for (const auto &aresta : adj[atual]) {
-            int vizinho = aresta.first;
+        for (auto par : adj[atual]) {
+            int vizinho = par.first;
             if (!visited[vizinho]) {
                 visited[vizinho] = true;
                 fila.push(vizinho);

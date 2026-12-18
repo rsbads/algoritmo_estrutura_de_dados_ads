@@ -9,7 +9,7 @@ using namespace std;
 
 void agrupar(const vector<string> &palavras,
              unordered_map<string, vector<string>> &grupos) {
-    for (const string &p : palavras) {
+    for (string p : palavras) {
         string chave = p;
         sort(chave.begin(), chave.end());
         grupos[chave].push_back(p);
