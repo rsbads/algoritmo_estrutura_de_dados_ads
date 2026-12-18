@@ -30,17 +30,8 @@ bool anagramasON(const string& a, const string& b) {
 }
 
 bool anagramasONlogN(const string& a, const string& b) {
-    if (a.length() != b.length()) {
-        return false;
-    }
-
-    string copiaA = a;
-    string copiaB = b;
-
-    sort(copiaA.begin(), copiaA.end());
-    sort(copiaB.begin(), copiaB.end());
-
-    return copiaA == copiaB;
+    // TODO
+    return true;
 }
 
 bool anagramasON2(const string& a, const string& b) {

@@ -129,26 +129,8 @@ void BinaryTree::_predecessor(Node * _root, Node * & pred, int key) {
 
 // Acha nó sucessor (succ) a chave (key)
 void BinaryTree::_successor(Node * _root, Node * & succ, int key) {
-    if (_root == nullptr) {
-        return;
-    }
-
-    if (_root->key == key) {
-        _root = _root->right;
-        while (_root != nullptr) {
-            succ = _root;
-            _root = _root->left;
-        }
-    }
-    else {
-        if (key < _root->key) {
-            succ = _root;
-            _successor(_root->left, succ, key);
-        }
-        else {
-            _successor(_root->right, succ, key);
-        }
-    }
+    // TODO Desafio
+	
 }
 
 // Valida a árvore

@@ -16,28 +16,12 @@ using namespace std;
 
 template<class T>
 void bubblesort(vector<T> &array) {
-	int n = array.size();
-	for (int i = 0; i < n - 1; i++) {
-		for (int j = 0; j < n - 1 - i; j++) {
-			if (array[j] > array[j + 1]) {
-				swap(array[j], array[j + 1]);
-			}
-		}
-	}
+	// TODO
 }
 
 template<class T>
 void selectionsort(vector<T> &array) {
-	int n = array.size();
-	for (int i = 0; i < n - 1; i++) {
-		int menor = i;
-		for (int j = i + 1; j < n; j++) {
-			if (array[j] < array[menor]) {
-				menor = j;
-			}
-		}
-		swap(array[i], array[menor]);
-	}
+	// TODO
 }
 
 template<class T>
@@ -57,27 +41,7 @@ void insertionsort(vector<T> &array) {
 // Faz o merge dos subarrays em aux para array, isto é, array[...] = aux[...]
 template<class T>
 void merge(vector<T> &array, vector<T> &aux, int start, int mid, int finish) {
-	int esq = start;
-	int dir = mid;
-
-	for (int k = start; k <= finish; k++) {
-		if (esq >= mid) {
-			array[k] = aux[dir];
-			dir++;
-		}
-		else if (dir > finish) {
-			array[k] = aux[esq];
-			esq++;
-		}
-		else if (aux[esq] <= aux[dir]) {
-			array[k] = aux[esq];
-			esq++;
-		}
-		else {
-			array[k] = aux[dir];
-			dir++;
-		}
-	}
+	// TODO
 }
 
 // Array: array que vai conter o resultado ordenado

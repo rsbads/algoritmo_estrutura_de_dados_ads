@@ -56,12 +56,12 @@ Este guia reúne **tudo o que foi implementado nas Práticas 04, 05, 06, 07, 08 
 
 ---
 
-### 3. Checando Anagramas em 3 Complexidades
-- **Onde foi implementado:** [anagramas.cpp](./Pratica%204/anagramas.cpp#L8-L70) (executável `anagramas`)
+### 3. Checando Anagramas (`O(N²)` e `O(N)`)
+- **Onde foi implementado:** [anagramas.cpp](./Pratica%204/anagramas.cpp#L8-L59) (executável `anagramas`)
 - **Como explicar:**
   - **`anagramasON2` (`O(N²)`):** Para cada letra de `a`, procura uma letra igual em `copiaB` e troca por `'*'` para não reutilizar a mesma letra. Dois `for` aninhados = `O(N²)`.
   - **`anagramasON` (`O(N)`):** Cria um placar `vector<int> contador(26, 0)` para `'a'..'z'`. Soma `+1` para cada letra de `a` e subtrai `-1` para cada letra de `b`. Se no fim as 26 posições forem `0`, são anagramas.
-  - **`anagramasONlogN` (`O(N log N)`):** Copia as duas palavras, ordena as letras com `sort()` e compara `copiaA == copiaB`.
+  - *(Obs.: `anagramasONlogN` era desafio opcional e ficou como `// TODO`).*
 - **Saída esperada:** Os 4 primeiros pares e `"" & ""` dão `Anagramas`; os demais (`"abc" & "abd"`, `"abc" & "ab"`, `"aabb" & "abbb"`, `"hello" & "world"`) dão `Nao anagramas`.
 
 ---
@@ -78,15 +78,13 @@ Este guia reúne **tudo o que foi implementado nas Práticas 04, 05, 06, 07, 08 
 - **Como o Counting Sort (`colors.cpp`) consegue ser `O(N)` sem comparar pares?**
   Toda ordenação baseada em comparar pares (`a < b`) tem limite mínimo `O(N log N)`. Só conseguimos `O(N)` quando **já conhecemos um intervalo pequeno de valores possíveis** (como cores `0..3` ou letras `'a'..'z'`): basta contar a frequência de cada valor num vetor contador e reescrever o resultado!
 
-### 1. Algoritmos `O(N²)` e `O(N log N)`
-- **Onde foi implementado:** [ordenacao.h](./Pratica%205/ordenacao.h#L17-L122) (executável `ordenacao` em [ordenacao.cpp](./Pratica%205/ordenacao.cpp))
-- **Como explicar cada um:**
-  1. **`bubblesort` (`O(N²)`)** ([ordenacao.h](./Pratica%205/ordenacao.h#L18-L27)): Compara vizinhos `array[j]` e `array[j + 1]` e troca com `swap` se estiverem fora de ordem, levando o maior para o final a cada rodada.
-  2. **`selectionsort` (`O(N²)`)** ([ordenacao.h](./Pratica%205/ordenacao.h#L30-L41)): Procura o índice do `menor` valor do trecho restante e troca com a posição `i`.
-  3. **`insertionsort` (`O(N²)`)** ([ordenacao.h](./Pratica%205/ordenacao.h#L44-L55)): Mesma ideia do `adicionar` da Prática 4 — pega `atual = array[i]` e empurra os anteriores maiores para a direita até achar onde encaixar.
-  4. **`merge` do MergeSort (`O(N log N)`)** ([ordenacao.h](./Pratica%205/ordenacao.h#L59-L81)): Junta duas metades já ordenadas de `aux` (`start..mid-1` e `mid..finish`) para dentro de `array`, sempre escolhendo o menor entre `aux[esq]` e `aux[dir]`.
-  5. **`partition` do QuickSort (`O(N log N)` médio)** ([ordenacao.h](./Pratica%205/ordenacao.h#L109-L122)): Escolhe o último elemento como `pivo`, passa todos os `<= pivo` para a esquerda (índice `pos`) e no fim coloca o pivô em `pos`, deixando menores à esquerda e maiores à direita.
-- **Saída esperada (`ordenacao`):** Todos os 6 algoritmos exibem `ok`, e com `size = 10000` os algoritmos `O(N log N)` rodam ~100x mais rápido que os `O(N²)`.
+### 1. Um Algoritmo `O(N²)` (Insertion Sort) e um `O(N log N)` (Quick Sort)
+- **Onde foi implementado:** [ordenacao.h](./Pratica%205/ordenacao.h#L27-L85) (executável `ordenacao` em [ordenacao.cpp](./Pratica%205/ordenacao.cpp))
+- **Como explicar cada um (o PDF pede apenas 1 de cada grupo):**
+  1. **`insertionsort` (`O(N²)`)** ([ordenacao.h](./Pratica%205/ordenacao.h#L27-L39)): Mesma ideia do `adicionar` da Prática 4 — pega `atual = array[i]` e empurra os anteriores maiores para a direita até achar onde encaixar.
+  2. **`partition` do QuickSort (`O(N log N)` médio)** ([ordenacao.h](./Pratica%205/ordenacao.h#L72-L85)): Escolhe o último elemento como `pivo`, passa todos os `<= pivo` para a esquerda (índice `pos`) e no fim coloca o pivô em `pos`, deixando menores à esquerda e maiores à direita.
+  *(Obs.: `bubblesort`, `selectionsort` e `merge` eram desafios opcionais e ficaram como `// TODO`, por isso aparecem como `err` no teste geral, enquanto `InsertionSort`, `QuickSort` e `std::sort` aparecem como `ok`).*
+- **Saída esperada (`ordenacao`):** `InsertionSort: ok`, `QuickSort: ok` e `std::sort: ok`; com `size = 10000`, o `QuickSort` (`O(N log N)`) roda dezenas/centenas de vezes mais rápido que o `InsertionSort` (`O(N²)`).
 
 ---
 
@@ -166,9 +164,9 @@ Este guia reúne **tudo o que foi implementado nas Práticas 04, 05, 06, 07, 08 
   - **`std::unordered_map` (Prática 6):** Usa **Hashtable**. Busca em `O(1)` médio, mas os elementos ficam **fora de ordem**.
   - **`std::map` (Prática 7):** Usa **Árvore Binária Balanceada** (Red-Black, prima da AVL). Busca em `O(log N)`, mas mantém todas as chaves **sempre ordenadas** (por isso o contador de palavras já imprime em ordem alfabética!).
 
-### 1. Inserção, Busca e Sucessor na BST + Rotação à Direita na AVL
+### 1. Inserção e Busca na BST + Rotação à Direita na AVL
 - **Onde foi implementado:**
-  - `_insert`, `_search` e `_successor` em [bst.cpp](./pratica%207/bst.cpp#L13-L43) e [bst.cpp](./pratica%207/bst.cpp#L131-L152)
+  - `_insert` e `_search` em [bst.cpp](./pratica%207/bst.cpp#L13-L43)
   - `rotateRight` em [avl.cpp](./pratica%207/avl.cpp#L77-L90)
 - **Executável de teste:** `bst_avl` ([bst_avl.cpp](./pratica%207/bst_avl.cpp))
 
@@ -180,9 +178,7 @@ Este guia reúne **tudo o que foi implementado nas Práticas 04, 05, 06, 07, 08 
    - Antes de retornar `_root`, chama `updateH(_root)` para recalcular a altura do nó na volta da recursão.
 2. **`_search(_root, key)`** ([bst.cpp](./pratica%207/bst.cpp#L29-L43)):
    - Igual à busca binária, só que descendo na árvore: se `_root == nullptr` não existe; se `key == _root->key` achou; se menor desce para `left`; se maior desce para `right`.
-3. **`_successor(_root, succ, key)`** ([bst.cpp](./pratica%207/bst.cpp#L131-L152)):
-   - É o espelho exato do `_predecessor` do professor: o sucessor de `key` é o menor número maior que `key`. Toda vez que descemos para a **esquerda** (`key < _root->key`), o nó atual é maior que `key`, então guardamos `succ = _root`. Quando encontramos o nó `key`, se ele tiver subárvore à direita, descemos uma vez à direita e depois tudo à esquerda!
-4. **`rotateRight(node)` na AVL** ([avl.cpp](./pratica%207/avl.cpp#L77-L90)):
+3. **`rotateRight(node)` na AVL** ([avl.cpp](./pratica%207/avl.cpp#L77-L90)):
    - Quando a árvore pesa demais para a esquerda, o filho esquerdo `L` sobe para virar a nova raiz e o antigo pai `X` desce para a direita de `L` (`L->right = X`). O antigo filho direito de `L` (`LR`) passa a ser o filho esquerdo de `X` (`X->left = LR`).
    - Por fim, atualiza a altura **primeiro de `X`** (que agora está embaixo) e **depois de `L`** (que está em cima e depende da altura de `X`).
 
@@ -206,7 +202,6 @@ flowchart TD
 - Tanto em `*** Testando BST ***` quanto em `*** Testando AVL ***`:
   - `Inserindo na arvore ... OK`
   - `Arvore eh valida: ...` (repare que na AVL, mesmo inserindo em ordem crescente `sort_insert = true`, a altura máxima fica baixinha, `4`, com fatores de balanceamento entre `-1` e `1`!)
-  - Todos os testes de `Successor` e `Predecessor` dão `SIM`.
   - Todas as buscas e remoções dão `valida? SIM` e finalizam com **`Testes OK!`**.
 
 ---
@@ -281,8 +276,8 @@ flowchart TD
 
 ---
 
-### 4. Buscas DFS, BFS, Ciclos, Alcançabilidade e Dijkstra (Prática 09)
-- **Onde foi implementado:** [graph.cpp](./pratica%208%20e%209/graph.cpp#L110-L252)
+### 4. Buscas DFS, BFS, Ciclos e Alcançabilidade (Prática 09)
+- **Onde foi implementado:** [graph.cpp](./pratica%208%20e%209/graph.cpp#L110-L225)
 
 ```mermaid
 flowchart LR
@@ -306,10 +301,7 @@ flowchart LR
    - **Detalhe crucial:** Ao terminar todos os vizinhos de `src` sem achar ciclo, desmarca `visited[src] = false` ao voltar. Isso evita falso positivo quando dois caminhos diferentes chegam no mesmo nó sem formar volta (como acontece no `Graph2`, que não tem ciclo: `no`).
 4. **`reacheable(src, dst)` — Alcançabilidade com BFS** ([graph.cpp](./pratica%208%20e%209/graph.cpp#L190-L225)):
    - Faz uma BFS saindo de `src` respeitando o sentido das setas. Assim que tira `atual == dst` da fila, retorna `true` na hora. Se a fila esvaziar sem achar `dst` (ex.: `Reachable(5, 0)` no `Graph2`), retorna `false`.
-5. **`dijkstra` — Menor Caminho (`SPF`)** ([graph.cpp](./pratica%208%20e%209/graph.cpp#L227-L252)):
-   - Usa `set<pair<long, int>> fila` guardando `{distancia_acumulada, vertice}` (o `set` mantém o menor par sempre no início `fila.begin()`).
-   - Sempre pega o vértice `u` de menor distância acumulada e tenta relaxar seus vizinhos `v`: se `dist[u] + peso < dist[v]`, atualiza a menor distância `dist[v]`, anota de onde veio (`prev[v] = u`) e reinsere no `set`.
-   - No `Graph1`, para ir de `0` a `5`, ir por `0 → 1 → 3 → 5` custaria `4 + 10 + 11 = 25`, mas o Dijkstra descobre que `0 → 2 → 4 → 3 → 5` custa só `2 + 3 + 4 + 11 = 20`!
+*(Obs.: `dijkstra` era desafio opcional e ficou com `// TODO Desafio`, então `SPF(0, 5)` imprime apenas `5`, que é o comportamento padrão sem o desafio).*
 
 #### Saída completa esperada ao rodar `pratica_8_9`:
 ```text
@@ -325,7 +317,7 @@ Graph3 is connected? NO
 Graph1: 
 DFS(0): 0 1 2 4 3 5 
 BFS(0): 0 1 2 3 4 5 
-SPF(0, 5): 0 2 4 3 5 
+SPF(0, 5): 5 
 Has cycle: yes
 Reachable(0, 5): yes
 Reachable(5, 0): no
@@ -333,7 +325,7 @@ Reachable(5, 0): no
 Graph2: 
 DFS(0): 0 1 2 3 4 5 6 7 8 
 BFS(0): 0 1 7 2 8 3 5 4 6 
-SPF(0, 5): 0 1 2 5 
+SPF(0, 5): 5 
 Has cycle: no
 Reachable(0, 5): yes
 Reachable(5, 0): no

@@ -225,30 +225,8 @@ bool Graph::reacheable(int src, int dst) const {
 }
 
 void Graph::dijkstra(int src, vector<int> &prev, vector<long> &dist) {
-    set<pair<long, int>> fila;
+    // TODO Desafio
 
-    dist[src] = 0;
-    prev[src] = -1;
-    fila.insert({0, src});
-
-    while (!fila.empty()) {
-        auto menor = *fila.begin();
-        fila.erase(fila.begin());
-
-        int u = menor.second;
-
-        for (const auto &aresta : adj[u]) {
-            int v = aresta.first;
-            int peso = aresta.second;
-
-            if (dist[u] + peso < dist[v]) {
-                fila.erase({dist[v], v});
-                dist[v] = dist[u] + peso;
-                prev[v] = u;
-                fila.insert({dist[v], v});
-            }
-        }
-    }
 }
 
 list<int> Graph::spf(int src, int dst) {

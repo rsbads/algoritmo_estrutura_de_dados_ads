@@ -131,7 +131,7 @@ void testTree(BinaryTree &tree, std::vector<int> values,
 
 int main() {
 //int bst_avl() {
-    bool test_succ_pred = true;
+    bool test_succ_pred = false;
     bool test_search_rem = true;
     std::vector<int> values = {10, 35, 22, 16, 1, 45, 17, 88, 62, 7}; // ordem de inser��o
 
